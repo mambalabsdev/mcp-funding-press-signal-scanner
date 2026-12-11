@@ -6,6 +6,8 @@
 
 Give it a company domain, get back a clean list of that company's recent business events: funding rounds, executive moves, product launches, acquisitions, partnerships, and IPOs. The actor searches public news and press sources, classifies each story into a typed event, deduplicates the same event reported across multiple outlets, and returns one flat row per company. Built for Clay users, RevOps teams, and outbound agencies who want account signals without paying for a Crunchbase seat. It wraps the Mamba Labs [Funding and Press Signal Scanner](https://apify.com/mambalabs/funding-press-signal-scanner) actor on Apify.
 
+![Funding and Press Signal Scanner output sample](docs/screenshots/funding-press-signal-scanner.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
