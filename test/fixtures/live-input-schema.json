@@ -1,9 +1,9 @@
 {
   "_provenance": {
     "actorId": "FS13X6dhQVgX3XOM6",
-    "buildId": "xvHafjIhkQ4YHdt7m",
-    "buildNumber": "0.0.18",
-    "readAt": "2026-10-05T15:41:16.774Z"
+    "buildId": "O2o1VOTkU5v04xRTp",
+    "buildNumber": "0.0.52",
+    "readAt": "2026-12-11T11:06:10.124Z"
   },
   "title": "Company Funding News Press Signal Scanner input",
   "description": "Scan public news and press sources for a company's funding rounds, exec moves, product launches, and acquisitions. Free Apify-plan users get 100 results per calendar month (resets monthly); upgrade for unlimited: https://apify.com/pricing?fpr=mamba",
@@ -13,7 +13,7 @@
     "domain": {
       "title": "Company domain",
       "type": "string",
-      "description": "Company domain to scan, without https or www, e.g. stripe.com. This is the main input for single-company runs and for Clay per-row enrichment.",
+      "description": "Company domain to scan, without https or www, e.g. stripe.com. Fill this or domains. This is the main input for single-company runs and for Clay per-row enrichment.",
       "editor": "textfield",
       "prefill": "stripe.com"
     },
@@ -68,11 +68,12 @@
       "minimum": 1,
       "maximum": 1825
     },
-    "source_tag": {
-      "title": "Source Tag",
-      "type": "string",
-      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
-      "editor": "hidden"
+    "track_new_events": {
+      "title": "Track new events",
+      "type": "boolean",
+      "description": "Turn on for scheduled runs. Each event gets is_new_event (true when no earlier tracked run for this domain, window, and event types returned it) and first_seen_at, and the row gets new_events_count. Seen events are kept in a named key-value store in your own Apify account. The first tracked run marks every event as new. Off by default: the three fields stay null.",
+      "editor": "checkbox",
+      "default": false
     },
     "max_charge_usd": {
       "title": "Maximum charge for this run (USD)",
@@ -80,9 +81,12 @@
       "description": "Optional. The run stops before any charge that would take this run's total past this amount in USD, and every row already charged is kept. Leave it empty to rely only on the maximum cost per run set in Apify, which the actor also honors.",
       "editor": "number",
       "minimum": 0
+    },
+    "source_tag": {
+      "title": "Source Tag",
+      "type": "string",
+      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
+      "editor": "hidden"
     }
-  },
-  "required": [
-    "domain"
-  ]
+  }
 }

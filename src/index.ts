@@ -214,7 +214,8 @@ server.registerTool(
       max_charge_usd: z.number().min(0).optional().describe("Optional. The run stops before any charge that would take this run's total past this amount in USD, and every row already charged is kept. Leave it empty to rely only on the maximum cost per run set in Apify, which the actor also honors."),
       domain: z
         .string()
-        .describe("Company domain to scan, without https or www, e.g. stripe.com."),
+        .optional()
+        .describe("Company domain to scan, without https or www, e.g. stripe.com. Provide domain or domains."),
       company_name: z
         .string()
         .optional()
@@ -226,25 +227,29 @@ server.registerTool(
       domains: z
         .array(z.string())
         .optional()
-        .describe("Optional list of company domains to scan in one run, one row per company. When set and non-empty it overrides domain; still pass the first domain as domain, which the schema requires."),
+        .describe("Optional list of company domains to scan in one run, one row per company. When set and non-empty it overrides domain."),
       lookback_days: z
         .number()
         .int()
         .optional()
         .describe("How far back to search, in days. Default 365. Shorten it for trigger based outbound, where a raise from eleven months ago is not a trigger."),
+      track_new_events: z
+        .boolean()
+        .optional()
+        .describe("For scheduled runs. Marks each event is_new_event and first_seen_at, and the row new_events_count, against earlier tracked runs for the same domain, window, and event types. The first tracked run marks every event new. Default false."),
     },
   },
-  async ({ domain, company_name, domains, signal_types, lookback_days, max_charge_usd }) => {
-    if (domain === undefined || domain.trim() === "") {
+  async ({ domain, company_name, domains, signal_types, lookback_days, track_new_events, max_charge_usd }) => {
+    if ((domain === undefined || domain.trim() === "") && (domains === undefined || domains.length === 0)) {
       return {
         isError: true,
-        content: [{ type: "text", text: "Provide a company domain, e.g. stripe.com." }],
+        content: [{ type: "text", text: "Provide a company domain, e.g. stripe.com, or a list in domains." }],
       };
     }
     return runActor(
       "FS13X6dhQVgX3XOM6",
       "Funding & Press Signal Scanner",
-      compact({ max_charge_usd, domain, company_name, domains, signal_types, lookback_days }),
+      compact({ max_charge_usd, domain, company_name, domains, signal_types, lookback_days, track_new_events }),
     );
   },
 );

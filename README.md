@@ -64,14 +64,15 @@ Get your token at https://console.apify.com/account/integrations, paste it in, a
 
 `get_funding_press_signals`:
 
-- `domain` (string, required): company domain to scan, without https or www, e.g. stripe.com.
+- `domain` (string): company domain to scan, without https or www, e.g. stripe.com. Provide `domain` or `domains`.
 - `company_name` (string, optional): company name hint, used when the domain does not match the brand name, e.g. Deel for deel.com.
 - `signal_types` (array, optional): report only these event types: `funding_round`, `ipo`, `acquisition`, `exec_move`, `product_launch`, `partnership`. Narrowing narrows the search as well as the answer. Omit for every type.
 - `lookback_days` (integer, optional): how far back to search, in days. Default 365.
-- `domains` (array, optional): a list of company domains scanned in one run, one row per company. When set and non-empty it overrides `domain` (still required by the schema, so pass the first domain there too).
+- `track_new_events` (boolean, optional): for scheduled runs. Marks each event `is_new_event` and `first_seen_at`, and the row `new_events_count`, against earlier tracked runs for the same domain, window, and event types. Default false.
+- `domains` (array, optional): a list of company domains scanned in one run, one row per company. When set and non-empty it overrides `domain`.
 - `max_charge_usd` (optional): a cost cap in USD for this run. The actor stops before an item that could take its charges past this amount. Omit it to rely on the maximum cost per run set in Apify.
 
-The output is one row per company: `company_domain`, `company_name`, `total_events`, `latest_event_date`, `has_recent_funding`, `funding_total_estimated`, `funding_total_currency`, `most_recent_event_type`, `most_recent_headline`, an `events` array of typed events, a `sources_queried` array, and `run_date`. Each event in the array has `event_type` (funding_round, exec_move, product_launch, acquisition, partnership, ipo), `date`, `headline`, `source_url`, `source_name`, `amount`, `currency`, `funding_stage`, `names`, `description`, and `corroborating_source_count`.
+The output is one row per company: `company_domain`, `company_name`, `total_events`, `latest_event_date`, `has_recent_funding`, `funding_total_estimated`, `funding_total_currency`, `most_recent_event_type`, `most_recent_headline`, an `events` array of typed events, a `sources_queried` array, `run_date`, and `new_events_count` (null unless `track_new_events` is on). Each event in the array has `event_type` (funding_round, exec_move, product_launch, acquisition, partnership, ipo), `date`, `headline`, `source_url`, `source_name`, `amount`, `currency`, `funding_stage`, `names`, `description`, `corroborating_source_count`, `is_new_event`, and `first_seen_at` (the last two null unless `track_new_events` is on).
 
 ## Pricing
 
